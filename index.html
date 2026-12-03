@@ -351,6 +351,31 @@
         @keyframes hztw{from{opacity:1}to{opacity:.45}}
         #auraModal{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(0,0,0,.85)}
         #auraModal.on{display:flex}
+    
+        /* banner dismissione */
+        .hz-ban { position:relative; overflow:hidden; border-radius:1.8rem; border:1px solid rgba(138,180,255,.22); background:radial-gradient(120% 140% at 100% 0%,rgba(46,110,255,.38),transparent 55%),radial-gradient(90% 120% at 0% 100%,rgba(20,40,110,.55),transparent 60%),linear-gradient(135deg,#050a18,#07112b 60%,#04070f); padding:2.2rem 1.5rem; box-shadow:0 30px 80px -30px rgba(40,100,255,.45); }
+        .hz-ban::before { content:""; position:absolute; right:-18%; top:-60%; width:75%; aspect-ratio:1; border-radius:50%; border:2px solid rgba(138,180,255,.35); box-shadow:0 0 60px rgba(70,130,255,.35), inset 0 0 60px rgba(70,130,255,.18); pointer-events:none; }
+        .hz-ban::after { content:""; position:absolute; right:-30%; bottom:-95%; width:80%; aspect-ratio:1; border-radius:50%; border:6px solid rgba(255,255,255,.12); border-top-color:rgba(138,180,255,.7); transform:rotate(-20deg); pointer-events:none; }
+        .hz-ban > * { position:relative; z-index:1; }
+        .hz-ban-top { display:flex; align-items:center; gap:1rem; margin-bottom:1.6rem; }
+        .hz-ban-top img { height:38px; width:auto; }
+        .hz-ban-top .sep { width:1px; height:34px; background:rgba(255,255,255,.35); }
+        .hz-ban-top b { font-size:1.35rem; letter-spacing:.14em; font-weight:500; color:#fff; }
+        .hz-ban-kick { font-size:.72rem; letter-spacing:.45em; color:#cbd5e1; text-transform:uppercase; }
+        .hz-ban-line { height:1px; width:min(100%,26rem); margin:.8rem 0 1.4rem; background:linear-gradient(90deg,rgba(255,255,255,.7),transparent); }
+        .hz-ban h2 { font-size:clamp(2.2rem,6.5vw,4.4rem); line-height:.95; color:#fff; letter-spacing:-.01em; }
+        .hz-ban h2 span { display:block; font-weight:300; }
+        .hz-ban p.lead { margin-top:1.4rem; max-width:40rem; color:#e2e8f0; font-size:1rem; line-height:1.6; }
+        .hz-ban p.lead b { color:#fff; }
+        .hz-ban p.sub { margin-top:.9rem; max-width:40rem; color:#94a3b8; font-size:.88rem; line-height:1.6; }
+        .hz-ban-grid { display:grid; gap:1rem; margin-top:1.8rem; max-width:48rem; }
+        @media(min-width:768px){ .hz-ban{padding:3rem 3.2rem;} .hz-ban-grid{grid-template-columns:1fr 1fr;} }
+        .hz-ban-box { display:flex; gap:1rem; align-items:center; padding:1rem 1.2rem; border-top:1px solid rgba(255,255,255,.18); }
+        .hz-ban-box i, .hz-ban-box svg { flex:none; width:34px; height:34px; color:#8ab4ff; stroke-width:1.2; }
+        .hz-ban-box .vr { width:1px; align-self:stretch; background:rgba(255,255,255,.18); }
+        .hz-ban-box small { display:block; font-size:.78rem; color:#cbd5e1; line-height:1.45; }
+        .hz-ban-box strong { display:block; font-size:1.35rem; letter-spacing:.05em; color:#5b9bff; margin-top:.15rem; }
+        .hz-ban-foot { margin-top:1.6rem; font-size:.72rem; color:#94a3b8; max-width:30rem; line-height:1.5; }
     </style>
 </head>
 <body class="antialiased text-center">
@@ -428,6 +453,20 @@
                 </div>
             </section>
 
+            <section class="px-5 pt-10 pb-2" id="avviso-dismissione"><div class="hz-wrap"><div class="hz-ban" role="region" aria-label="Comunicazione ufficiale: dismissione sede operativa">
+                <div class="hz-ban-top"><img src="https://raw.githubusercontent.com/ryzn-eu/hrzsvs/main/624E0170-9417-4758-A685-C36E38D4A78E.png" alt=""><span class="sep"></span><b class="hz-h">HORIZON™</b></div>
+                <div class="hz-ban-kick hz-mono">Comunicazione ufficiale</div>
+                <div class="hz-ban-line"></div>
+                <h2 class="hz-h font-extrabold">DISMISSIONE<span>SEDE OPERATIVA</span></h2>
+                <p class="lead">Si comunica che, a partire dalle ore <b>16:00 del 3 dicembre 2026</b>, la sede di <b>Alfianello (BS)</b> è ufficialmente dismessa. Tutte le attività sono trasferite presso la sede di <b>San Gervasio Bresciano (BS)</b>.</p>
+                <p class="sub">L'intervento non comporterà alcuna interruzione dei servizi e delle operatività digitali. Tuttavia, durante la fase di transizione, potrebbero verificarsi temporanei e significativi rallentamenti delle prestazioni e della velocità di elaborazione dei sistemi, con una durata stimata fino a <b class="text-white">24 ore</b>.</p>
+                <div class="hz-ban-grid">
+                    <div class="hz-ban-box"><i data-lucide="gift"></i><span class="vr"></span><small>Al fine di compensare gli eventuali disagi arrecati, è stato disposto un prolungamento straordinario di <b class="text-white">7 giorni della mensilità corrente</b>.</small></div>
+                    <div class="hz-ban-box"><i data-lucide="calendar-days"></i><span class="vr"></span><small>Di conseguenza, la scadenza per il pagamento degli oneri relativi al mese di dicembre 2026 è posticipata al:<strong class="hz-h">8 GENNAIO 2027</strong></small></div>
+                </div>
+                <p class="hz-ban-foot">Ci scusiamo per gli eventuali disagi e ringraziamo tutti gli interessati per la collaborazione e la comprensione.</p>
+            </div></div></section>
+
             <div class="border-y border-white/5 py-4 overflow-hidden bg-white/[.015]"><div class="hz-tick hz-mono text-[11px] text-slate-500 gap-12 whitespace-nowrap" id="hzTick"></div></div>
 
             <section class="px-5 pt-12 pb-2"><div class="hz-wrap text-left"><span class="hz-eyebrow">// Accesso rapido</span><div class="grid grid-cols-2 lg:grid-cols-6 gap-3"><button data-go="shop" class="hz-tile"><i data-lucide="shopping-bag" class="text-[#8ab4ff]"></i><span><b class="block text-sm text-white">Shop servizi</b><small class="text-slate-500 text-[11px]">Piani, hosting, ERP</small></span></button><button data-go="shop" data-to="net-orion" class="hz-tile"><i data-lucide="satellite-dish" class="text-[#5eead4]"></i><span><b class="block text-sm text-white">NET ORION™</b><small class="text-slate-500 text-[11px]">Connettività</small></span></button><button onclick="handleUserBadgeClick(event)" class="hz-tile"><i data-lucide="user" class="text-[#c4b5fd]"></i><span><b class="block text-sm text-white">Area personale</b><small class="text-slate-500 text-[11px]">Account e pratiche</small></span></button><button onclick="apriPortalLavoraConNoi()" class="hz-tile"><i data-lucide="briefcase" class="text-[#8ab4ff]"></i><span><b class="block text-sm text-white">Lavora con noi</b><small class="text-slate-500 text-[11px]">Portale HR</small></span></button><button data-go="home" data-to="difesa" class="hz-tile"><i data-lucide="shield-check" class="text-[#5eead4]"></i><span><b class="block text-sm text-white">Horizon Defense</b><small class="text-slate-500 text-[11px]">Difesa digitale</small></span></button><button data-go="tech" data-to="aura" class="hz-tile"><i data-lucide="key-round" class="text-[#c4b5fd]"></i><span><b class="block text-sm text-white">Aura+ Licenza</b><small class="text-slate-500 text-[11px]">Aura Sound</small></span></button></div></div></section>
@@ -477,10 +516,10 @@
             </div></div></section>
 
             <section id="struttura" class="hz-sec bg-white/[.015] border-y border-white/5"><div class="hz-wrap">
-                <div class="text-left mb-12 reveal"><span class="hz-eyebrow">// Struttura societaria</span><h2 class="hz-h text-4xl sm:text-6xl font-bold text-white" data-scr>Governance al vertice. Esecuzione operativa.</h2><p class="text-slate-400 mt-5 max-w-2xl">S. Brotto Holding, sotto la presidenza del fondatore Sebastian Brotto, indirizza e coordina la strategia del gruppo. Le società operative la eseguono. Sede legale a Stănești (Giurgiu, Romania), con sedi in Italia a San Gervasio Bresciano e Alfianello (BS).</p></div>
+                <div class="text-left mb-12 reveal"><span class="hz-eyebrow">// Struttura societaria</span><h2 class="hz-h text-4xl sm:text-6xl font-bold text-white" data-scr>Governance al vertice. Esecuzione operativa.</h2><p class="text-slate-400 mt-5 max-w-2xl">S. Brotto Holding, sotto la presidenza del fondatore Sebastian Brotto, indirizza e coordina la strategia del gruppo. Le società operative la eseguono. Sede legale a Stănești (Giurgiu, Romania), con sede in Italia a San Gervasio Bresciano (BS).</p></div>
                 <div class="grid lg:grid-cols-3 gap-5 text-left reveal">
-                    <div class="hz-card"><span class="hz-mono text-[10px] text-slate-500">LIVELLO 01 · HOLDING</span><h3 class="hz-h text-2xl font-bold text-white mt-3">S. Brotto Holding</h3><p class="text-sm text-slate-400 mt-3">Direzione e coordinamento, governance strategica, amministrazione e controllo, finanza di gruppo. Sedi: le stesse di S.B. Horizon, con sede legale a Stănești, Giurgiu (RO).</p></div>
-                    <div class="hz-card"><span class="hz-mono text-[10px] text-slate-500">LIVELLO 02 · OPERATIVA</span><h3 class="hz-h text-2xl font-bold text-white mt-3">S.B. Horizon</h3><p class="text-sm text-slate-400 mt-3">Già S.B. Global Horizon. Nucleo operativo e logistico: infrastrutture, ricerca applicata, acquisti centralizzati e supporto alle controllate. Sede legale: Stănești, Giurgiu (RO). Sedi in Italia: San Gervasio Bresciano e Alfianello (BS).</p></div>
+                    <div class="hz-card"><span class="hz-mono text-[10px] text-slate-500">LIVELLO 01 · HOLDING</span><h3 class="hz-h text-2xl font-bold text-white mt-3">S. Brotto Holding</h3><p class="text-sm text-slate-400 mt-3">Direzione e coordinamento, governance strategica, amministrazione e controllo, finanza di gruppo. Sede: la stessa di S.B. Horizon, con sede legale a Stănești, Giurgiu (RO).</p></div>
+                    <div class="hz-card"><span class="hz-mono text-[10px] text-slate-500">LIVELLO 02 · OPERATIVA</span><h3 class="hz-h text-2xl font-bold text-white mt-3">S.B. Horizon</h3><p class="text-sm text-slate-400 mt-3">Già S.B. Global Horizon. Nucleo operativo e logistico: infrastrutture, ricerca applicata, acquisti centralizzati e supporto alle controllate. Sede legale: Stănești, Giurgiu (RO). Sede in Italia: San Gervasio Bresciano (BS).</p></div>
                     <div class="hz-card"><span class="hz-mono text-[10px] text-slate-500">LIVELLO 03 · CONTROLLATE</span><h3 class="hz-h text-2xl font-bold text-white mt-3">Divisioni & Brand</h3><p class="text-sm text-slate-400 mt-3">Telecom Orion (marchio NET ORION™ e divisione Orion AI, che ha inglobato Horizon FiberCorp e S.O.O.H.), Horizon Defense e tutte le divisioni di prodotto, tra cui Horizon™ Italy.</p></div>
                 </div>
             </div></section>
@@ -498,10 +537,9 @@
                         <div class="hz-node"><div class="hz-dot soon"></div><b class="text-[#c4b5fd] text-sm">Las Vegas</b><div class="text-[10px] text-slate-500">15 feb 2027</div></div>
                     </div></div>
                 <div class="mt-16 text-left reveal"><span class="hz-eyebrow">// Sedi</span></div>
-                <div class="grid sm:grid-cols-3 gap-4 text-left reveal">
+                <div class="grid sm:grid-cols-2 gap-4 text-left reveal">
                     <div class="hz-card"><i data-lucide="landmark" class="w-5 h-5 text-[#5eead4] mb-3"></i><h4 class="font-bold text-white text-sm">Stănești, Giurgiu (Romania)</h4><p class="text-xs text-slate-400 mt-1">Sede legale di S.B. Horizon e di S. Brotto Holding.</p></div>
-                    <div class="hz-card"><i data-lucide="building-2" class="w-5 h-5 text-[#8ab4ff] mb-3"></i><h4 class="font-bold text-white text-sm">San Gervasio Bresciano (BS)</h4><p class="text-xs text-slate-400 mt-1">Sede in Italia di S.B. Horizon e di S. Brotto Holding.</p></div>
-                    <div class="hz-card"><i data-lucide="building" class="w-5 h-5 text-[#c4b5fd] mb-3"></i><h4 class="font-bold text-white text-sm">Alfianello (BS)</h4><p class="text-xs text-slate-400 mt-1">Sede operativa in Italia di S.B. Horizon e di S. Brotto Holding.</p></div>
+                    <div class="hz-card"><i data-lucide="building-2" class="w-5 h-5 text-[#8ab4ff] mb-3"></i><h4 class="font-bold text-white text-sm">San Gervasio Bresciano (BS)</h4><p class="text-xs text-slate-400 mt-1">Sede operativa in Italia di S.B. Horizon e di S. Brotto Holding, dove sono state trasferite tutte le attività.</p></div>
                 </div>
                 <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10 text-left reveal">
                     <div class="hz-card"><i data-lucide="train-front" class="w-5 h-5 text-[#8ab4ff] mb-3"></i><h4 class="font-bold text-white text-sm">Trasporto efficiente</h4><p class="text-xs text-slate-400 mt-1">Mobilità più silenziosa e pulita, alimentata da energia rinnovabile.</p></div>
@@ -1065,7 +1103,7 @@
         <footer class="bg-[#030409] py-16 px-6 border-t border-white/5 relative">
             <div class="hz-wrap grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12 text-left">
                 <div class="lg:col-span-2"><img src="https://raw.githubusercontent.com/ryzn-eu/hrzsvs/main/624E0170-9417-4758-A685-C36E38D4A78E.png" alt="Horizon" class="h-12 w-auto object-contain">
-                    <p class="text-sm text-slate-500 mt-4 max-w-md leading-relaxed">Sede italiana del Gruppo Horizon: energia, telecomunicazioni, media, software e difesa digitale. Horizon™ è un marchio del Gruppo Horizon Global. NET ORION™ è un marchio controllato da Telecom Orion. Sede legale: Stănești, Giurgiu (Romania) · Sedi in Italia: San Gervasio Bresciano e Alfianello (BS) · S. Brotto Holding · S.B. Horizon.</p></div>
+                    <p class="text-sm text-slate-500 mt-4 max-w-md leading-relaxed">Sede italiana del Gruppo Horizon: energia, telecomunicazioni, media, software e difesa digitale. Horizon™ è un marchio del Gruppo Horizon Global. NET ORION™ è un marchio controllato da Telecom Orion. Sede legale: Stănești, Giurgiu (Romania) · Sede in Italia: San Gervasio Bresciano (BS) · S. Brotto Holding · S.B. Horizon.</p></div>
                 <div><h5 class="text-xs font-black uppercase text-white mb-5 tracking-widest">Gruppo</h5><ul class="text-sm text-slate-400 space-y-3">
                     <li><a href="#divisioni" data-go="home" data-to="divisioni" class="hover:text-white">Divisioni</a></li><li><a href="#difesa" data-go="home" data-to="difesa" class="hover:text-white">Horizon Defense</a></li><li><a href="#presenza" data-go="home" data-to="presenza" class="hover:text-white">Presenza</a></li>
                     <li><button onclick="apriPortalLavoraConNoi()" class="hover:text-[#5eead4] text-[#5eead4] font-bold">Lavora con Noi</button></li></ul></div>
@@ -1295,7 +1333,7 @@
                 </div>
                 
                 <div class="bg-cyan-950/60 border border-cyan-500/40 px-4 py-2 rounded-2xl text-xs text-cyan-300 font-mono">
-                    📍 Sede Operativa: Alfianello (BS) | Smart Working Full Time (40h)
+                    📍 Sede Operativa: San Gervasio Bresciano (BS) | Smart Working Full Time (40h)
                 </div>
             </div>
 
@@ -2227,7 +2265,7 @@
                 ['Architettura serverless', 'cloud', [['zap', 'Scale-to-zero', 'Le funzioni girano solo quando servono: nessun server acceso a vuoto, meno consumi e meno costi.'], ['database', 'Dati in Europa', 'Realtime Database in regione europea (europe-west1) con regole di accesso per utente.'], ['globe', 'Edge e cache', 'Pagine statiche servite da rete di distribuzione globale per tempi di risposta ridotti.'], ['git-branch', 'Deploy continui', 'Rilasci piccoli e frequenti, con ritorno rapido alla versione precedente.']]],
                 ['Rispetto ambientale', 'leaf', [['sun', 'Energia rinnovabile', "Con la divisione IREO · iORE Green il gruppo punta a un'alimentazione sempre più rinnovabile dell'infrastruttura."], ['cpu', 'Calcolo efficiente', "L'Overlay Rendering di Ryzn Engine riduce il carico grafico a parità di resa percepita."], ['recycle', 'Hardware a vita lunga', 'Manutenzione, riparazione e recupero dei componenti prima della sostituzione.'], ['droplets', 'Acqua e utility', 'Progetti di depurazione e gestione intelligente delle risorse nelle comunità servite.']]],
                 ['Sicurezza e privacy', 'shield-check', [['lock', 'Cifratura AES-256', 'Dati in transito sui ponti radio e archiviati con cifratura di livello militare.'], ['scale', 'GDPR', 'Trattamento dei dati secondo il Regolamento UE 2016/679, con server in Italia e nell\'UE.'], ['eye-off', 'Minimizzazione', 'Raccogliamo solo i dati necessari al servizio richiesto.'], ['key-round', 'Accessi controllati', 'Account personali, ruoli separati e area staff protetta.']]],
-                ['Organizzazione e regole', 'building-2', [['landmark', 'Governance', 'S. Brotto Holding indirizza la strategia; S.B. Horizon coordina operatività e logistica; le controllate eseguono.'], ['book-open', 'Codice di condotta', 'Regole interne su integrità, conflitti di interesse e uso corretto dei dati.'], ['megaphone', 'Segnalazioni', 'Canale di contatto per segnalare problemi o comportamenti scorretti.'], ['map-pin', 'Sedi', 'Sede legale a Stănești (Giurgiu, RO); sedi in Italia a San Gervasio Bresciano e Alfianello (BS).']]],
+                ['Organizzazione e regole', 'building-2', [['landmark', 'Governance', 'S. Brotto Holding indirizza la strategia; S.B. Horizon coordina operatività e logistica; le controllate eseguono.'], ['book-open', 'Codice di condotta', 'Regole interne su integrità, conflitti di interesse e uso corretto dei dati.'], ['megaphone', 'Segnalazioni', 'Canale di contatto per segnalare problemi o comportamenti scorretti.'], ['map-pin', 'Sedi', 'Sede legale a Stănești (Giurgiu, RO); sede in Italia a San Gervasio Bresciano (BS).']]],
                 ['Licenze e distribuzione', 'file-key', [['music', 'Aura Sound freeware', 'Aura Sound è gratuito fino al 2 gennaio 2027.'], ['crown', 'Aura+ a pagamento', 'Dal 3 gennaio 2027: € 3,99/mese con chiave univoca AURA-… legata all\'account.'], ['download', 'Distribuzione diretta', 'Download ufficiale da aurasound.it; nessuna chiave condivisa tra utenti.'], ['handshake', 'Partner e rivenditori', 'Accordi di distribuzione dedicati per software, servizi e connettività.']]],
                 ['Contratti e operatività internazionale', 'globe-2', [['file-text', 'Contratti B2B', 'Durata minima 12 mesi, installazione una tantum e SLA definito per ogni piano Corporate.'], ['arrow-left-right', 'Cross-border', 'Rapporti infragruppo tra Italia e Romania e con i futuri hub, nel rispetto delle norme dei singoli Paesi.'], ['receipt', 'Fatturazione', 'Fatturazione elettronica (SDI) per i clienti italiani, IVA esclusa nei listini.'], ['gavel', 'Licenze software', 'Uso del software regolato da licenza; cessione e sublicenza solo con accordo scritto.']]],
                 ['Roadmap', 'route', [['gift', 'Dic 2026', 'Sconto di Natale -5% dopo il Black Friday.'], ['key-round', '3 gen 2027', 'Aura+ diventa a pagamento (€ 3,99/mese).'], ['map', '15 feb 2027', 'Apertura Las Vegas Hub.'], ['gamepad-2', 'Prossimamente', 'The Last Mohican su Ryzn Engine.']]]
@@ -2295,7 +2333,7 @@
             const cv = $('#satCv'); if (!cv) return; const cx = cv.getContext('2d'), W = 1000, H = 500, R = 6371, rad = Math.PI / 180;
             const X = (lo) => (lo + 180) / 360 * W, Y = (la) => (90 - la) / 180 * H;
             const LAND = [[[-168, 66], [-140, 70], [-95, 72], [-80, 63], [-62, 58], [-55, 48], [-70, 42], [-80, 25], [-97, 26], [-105, 20], [-118, 32], [-124, 42], [-125, 50], [-140, 59]], [[-80, 10], [-60, 10], [-35, -6], [-40, -22], [-58, -38], [-68, -54], [-75, -45], [-71, -20], [-81, -5]], [[-10, 36], [-9, 43], [0, 50], [10, 57], [30, 70], [60, 70], [100, 78], [140, 72], [170, 68], [160, 55], [140, 45], [122, 30], [110, 20], [100, 8], [90, 22], [72, 20], [58, 24], [45, 13], [35, 28], [28, 36], [12, 38], [-5, 36]], [[-17, 21], [-6, 36], [10, 37], [32, 31], [43, 12], [51, 11], [40, -15], [32, -28], [18, -34], [12, -17], [9, 4], [-8, 5], [-17, 14]], [[114, -22], [130, -12], [142, -11], [153, -27], [146, -39], [130, -32], [115, -34]], [[-55, 60], [-20, 70], [-30, 83], [-65, 80]]];
-            const SEDI = [['Stănești', 44.28, 25.93], ['San Gervasio B.', 45.30, 10.17], ['Alfianello', 45.27, 10.07], ['Las Vegas', 36.17, -115.14]];
+            const SEDI = [['Stănești', 44.28, 25.93], ['San Gervasio B.', 45.30, 10.17], ['Las Vegas', 36.17, -115.14]];
             const SIM = [['ISS (simulata)', 51.6, 5576, 408, 0], ['Orbita LEO 53° (simulata)', 53, 5700, 550, 2], ['Orbita polare (simulata)', 97.6, 5900, 600, 4]];
             let sats = null, live = false, sel = 0, vis = false, timer = 0;
             const sim = (o, t) => { const i = o[1] * rad, u = 2 * Math.PI * t / o[2] + o[4], la = Math.asin(Math.sin(i) * Math.sin(u)) / rad; let lo = (Math.atan2(Math.cos(i) * Math.sin(u), Math.cos(u)) - 2 * Math.PI * t / 86164) / rad; lo = ((lo + 540) % 360) - 180; return { lat: la, lon: lo, alt: o[3], vel: 2 * Math.PI * (R + o[3]) / o[2] }; };
