@@ -13,7 +13,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-app.js";
         import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-auth.js";
-        import { getDatabase, ref, set, push, onValue, update, remove } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-database.js";
+        import { getDatabase, ref, set, push, onValue, query, orderByChild, equalTo, update, remove } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-database.js";
 
         // Configurazione Firebase Centrale (horizongls)
         const firebaseConfig = {
@@ -32,13 +32,25 @@
         window.ref = ref;
         window.set = set;
         window.push = push;
-        window.onValue = onValue;
+        const subscriptions = new Set();
+        window.onValue = (source, callback) => {
+            const stop = onValue(source, callback);
+            subscriptions.add(stop);
+            return () => { subscriptions.delete(stop); stop(); };
+        };
+        window.owned = (path, uid) => query(ref(window.db,path),orderByChild('userUid'),equalTo(uid));
         window.update = update;
         window.remove = remove;
 
         // Gestore Stato Login Utente Firebase
         window.currentUser = null;
         onAuthStateChanged(window.auth, (user) => {
+            if (window.currentUser && window.currentUser.uid !== user?.uid) {
+                for (const stop of subscriptions) stop();
+                subscriptions.clear();
+                location.reload();
+                return;
+            }
             window.currentUser = user;
             window.updateUserBadgeUI();
             if (user) {
@@ -1117,7 +1129,7 @@
             </div>
             <div class="hz-wrap border-t border-white/5 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <p class="text-[11px] text-slate-600 uppercase tracking-[0.2em] font-bold">&copy; 2024-2030 Horizon™ Italy · Gruppo Horizon Global. Tutti i diritti riservati.</p>
-                <button onclick="openAdminPinModal()" class="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-700 px-4 py-2 rounded-xl text-xs text-slate-400 hover:text-white transition-all shadow-md">
+                <button type="button" data-portal style="cursor:pointer;border:none;background:#105467;color:white;border-radius:20px;padding:9px 14px;font:600 14px system-ui;white-space:nowrap">Accedi</button><button onclick="openStaff()" class="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-700 px-4 py-2 rounded-xl text-xs text-slate-400 hover:text-white transition-all shadow-md">
                     <i data-lucide="shield-alert" class="w-4 h-4 text-blue-500"></i>
                     <span class="font-mono font-bold">STAFF ACCESS</span>
                 </button>
@@ -1126,7 +1138,6 @@
     </div><!-- FINE WRAPPER SITO PUBBLICO -->
 
 
-    <!-- DASHBOARD ADMIN INTEGRATA (SBLOCCATA TRAMITE PIN 409169) -->
     <div id="adminDashboardView" class="hidden min-h-screen bg-[#020617] text-white p-4 sm:p-10 text-left">
         <div class="max-w-7xl mx-auto">
             <div class="flex flex-col sm:flex-row justify-between items-center border-b border-white/10 pb-6 mb-8 gap-4">
@@ -1567,28 +1578,9 @@
         </div>
     </div>
 
-    <!-- MODALE 4: PIN DI SICUREZZA PER ACCESSO GESTIONALE ADMIN (PIN: 409169) -->
-    <div id="adminPinModal" class="fixed inset-0 z-[260] hidden items-center justify-center p-4 bg-black/95 backdrop-blur-3xl opacity-0 transition-opacity duration-500">
-        <div class="glass-card w-full max-w-sm rounded-[2.5rem] p-8 relative transform scale-95 transition-transform duration-500 border-red-500/40 bg-slate-950 text-center">
-            <button onclick="closeModal('adminPinModal')" class="absolute top-6 right-6 text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
-
-            <div class="w-14 h-14 bg-red-500/20 rounded-2xl flex items-center justify-center text-red-500 mb-4 mx-auto border border-red-500/30">
-                <i data-lucide="lock" class="w-7 h-7"></i>
-            </div>
-            <h3 class="text-xl font-black text-white mb-1">Area Riservata Staff</h3>
-            <p class="text-xs text-slate-400 mb-6">Inserisci il PIN aziendale per accedere al gestionale ERP.</p>
-
-            <input type="password" id="adminPinInput" maxlength="6" placeholder="PIN" class="w-full bg-slate-900 border border-slate-700 text-center text-2xl font-mono tracking-widest text-white py-3 rounded-xl outline-none mb-4">
-            
-            <button onclick="verificaPinAdmin()" class="w-full bg-red-600 hover:bg-red-500 text-white font-bold py-3 rounded-xl text-xs uppercase tracking-wider">
-                Sblocca Gestionale
-            </button>
-        </div>
-    </div>
-
     <!-- SCRIPT LOGICA SITO ED EVENTI -->
     <script>
-        lucide.createIcons();
+        window.lucide?.createIcons();
 
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
@@ -1669,7 +1661,7 @@
                 if(btnText) btnText.innerText = "Accedi";
                 if(avatar) avatar.innerHTML = `<i data-lucide="user" class="w-4 h-4"></i>`;
             }
-            if(window.lucide) lucide.createIcons();
+            if(window.lucide) window.lucide?.createIcons();
         };
 
         // --- APERTURA PORTALE LAVORA CON NOI ---
@@ -1741,7 +1733,7 @@
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = `<i data-lucide="check-circle" class="w-5 h-5"></i> TRASMETTI CANDIDATURA UFFICIALE`;
-                if(window.lucide) lucide.createIcons();
+                if(window.lucide) window.lucide?.createIcons();
             }
         }
 
@@ -1840,7 +1832,7 @@
                 alert('Errore invio: ' + err.message);
             } finally {
                 if (btn) btn.innerHTML = '<i data-lucide="send" class="w-6 h-6"></i> CONFERMA ORDINE';
-                if (window.lucide) lucide.createIcons();
+                if (window.lucide) window.lucide?.createIcons();
             }
         }
 
@@ -1859,6 +1851,11 @@
         }
 
         // --- ASCOLTO E CARICAMENTO DATI AREA PERSONALE DA FIREBASE ---
+        function safeText(value) {
+            const span = document.createElement('span');
+            span.textContent = String(value ?? '');
+            return span.innerHTML;
+        }
         window.listenUserData = function() {
             if (!window.currentUser) return;
             const uid = window.currentUser.uid;
@@ -1879,7 +1876,7 @@
                 }
             });
 
-            window.onValue(window.ref(window.db, 'richieste_servizi'), (snap) => {
+            window.onValue(window.owned('richieste_servizi',uid), (snap) => {
                 const list = document.getElementById('userServicesList');
                 if (!list) return;
                 list.innerHTML = '';
@@ -1888,8 +1885,8 @@
                         const s = child.val();
                         if (s.userUid === uid || s.userToken === uid) {
                             list.innerHTML += `<div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800 flex justify-between items-center">
-                                <div><strong>${s.servizio || s.tipoServizio}</strong><br><span class="text-slate-500">${new Date(s.dataInvio).toLocaleDateString()}</span></div>
-                                <span class="px-2 py-1 rounded bg-blue-500/20 text-blue-400 text-[10px] font-bold">${s.stato}</span>
+                                <div><strong>${safeText(s.servizio || s.tipoServizio)}</strong><br><span class="text-slate-500">${new Date(s.dataInvio).toLocaleDateString()}</span></div>
+                                <span class="px-2 py-1 rounded bg-blue-500/20 text-blue-400 text-[10px] font-bold">${safeText(s.stato)}</span>
                             </div>`;
                         }
                     });
@@ -1897,7 +1894,7 @@
                 if (!list.innerHTML) list.innerHTML = '<span class="text-slate-500">Nessun servizio richiesto.</span>';
             });
 
-            window.onValue(window.ref(window.db, 'candidature'), (snap) => {
+            window.onValue(window.owned('candidature',uid), (snap) => {
                 const list = document.getElementById('userApplicationsList');
                 if (!list) return;
                 list.innerHTML = '';
@@ -1906,8 +1903,8 @@
                         const c = child.val();
                         if (c.userUid === uid || c.userToken === uid) {
                             list.innerHTML += `<div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800 flex justify-between items-center">
-                                <div><strong>${c.posizione}</strong><br><span class="text-slate-500">${new Date(c.dataInvio).toLocaleDateString()}</span></div>
-                                <span class="px-2 py-1 rounded bg-cyan-500/20 text-cyan-400 text-[10px] font-bold">${c.stato}</span>
+                                <div><strong>${safeText(c.posizione)}</strong><br><span class="text-slate-500">${new Date(c.dataInvio).toLocaleDateString()}</span></div>
+                                <span class="px-2 py-1 rounded bg-cyan-500/20 text-cyan-400 text-[10px] font-bold">${safeText(c.stato)}</span>
                             </div>`;
                         }
                     });
@@ -1925,7 +1922,7 @@
                         const isStaff = m.sender === 'staff';
                         box.innerHTML += `<div class="${isStaff ? 'bg-cyan-900/40 text-cyan-200 border border-cyan-700/40 self-start' : 'bg-blue-600 text-white self-end'} max-w-[80%] p-2 rounded-xl text-xs">
                             <strong class="block text-[9px] opacity-75">${isStaff ? 'STAFF HORIZON' : 'TU'}</strong>
-                            ${m.testo}
+                            ${safeText(m.testo)}
                         </div>`;
                     });
                 }
@@ -1965,22 +1962,17 @@
             input.value = '';
         }
 
-        // --- MODALE PIN ACCESS & DASHBOARD ADMIN INTEGRATA ---
-        function openAdminPinModal() {
-            openModal('adminPinModal');
-        }
-
-        function verificaPinAdmin() {
-            const pin = document.getElementById('adminPinInput').value;
-            if (pin === "409169") {
-                closeModal('adminPinModal');
+        async function openStaff() {
+            const user = window.auth.currentUser;
+            if (!user) return openModal('authModal');
+            try {
+                const token = await user.getIdToken(true);
+                const res = await fetch('https://horizon-portali.se-02-ba-bro.workers.dev/me', {headers:{Authorization:'Bearer '+token}});
+                if (!res.ok || !(await res.json()).staff || user !== window.auth.currentUser) throw Error();
                 document.getElementById('publicWebsiteContent').classList.add('hidden');
                 document.getElementById('adminDashboardView').classList.remove('hidden');
                 window.loadAdminDashboardData();
-            } else {
-                alert("PIN Errato. Accesso negato.");
-                document.getElementById('adminPinInput').value = '';
-            }
+            } catch { alert('Accesso riservato allo staff verificato.'); }
         }
 
         function ritornaAlSito() {
@@ -2034,14 +2026,15 @@
                 if (snap.exists()) {
                     snap.forEach(child => {
                         const key = child.key;
+                        if (!/^[a-zA-Z0-9_-]+$/.test(key)) return;
                         const s = child.val();
                         container.innerHTML += `<div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-2">
                             <div class="flex justify-between items-center">
-                                <strong class="text-white">${s.servizio || s.tipoServizio}</strong>
-                                <span class="px-2.5 py-1 rounded bg-blue-500/20 text-blue-400 font-bold">${s.stato}</span>
+                                <strong class="text-white">${safeText(s.servizio || s.tipoServizio)}</strong>
+                                <span class="px-2.5 py-1 rounded bg-blue-500/20 text-blue-400 font-bold">${safeText(s.stato)}</span>
                             </div>
-                            <p class="text-slate-300">Cliente: <strong>${s.nome} ${s.cognome}</strong> (${s.email} - Tel: ${s.telefono})</p>
-                            <p class="text-slate-400 text-[11px]">Sede: ${s.via}, ${s.citta} (${s.prov})</p>
+                            <p class="text-slate-300">Cliente: <strong>${safeText(s.nome)} ${safeText(s.cognome)}</strong> (${safeText(s.email)} - Tel: ${safeText(s.telefono)})</p>
+                            <p class="text-slate-400 text-[11px]">Sede: ${safeText(s.via)}, ${safeText(s.citta)} (${safeText(s.prov)})</p>
                             <div class="flex gap-2 pt-2">
                                 <button onclick="aggiornaStatoServizio('${key}', 'In Lavorazione')" class="bg-amber-600/20 text-amber-400 border border-amber-500/30 px-3 py-1.5 rounded-xl font-bold">In Lavorazione</button>
                                 <button onclick="aggiornaStatoServizio('${key}', 'Completato')" class="bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 px-3 py-1.5 rounded-xl font-bold">Completato</button>
@@ -2060,15 +2053,16 @@
                 if (snap.exists()) {
                     snap.forEach(child => {
                         const key = child.key;
+                        if (!/^[a-zA-Z0-9_-]+$/.test(key)) return;
                         const c = child.val();
                         container.innerHTML += `<div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-2">
                             <div class="flex justify-between items-center">
-                                <strong class="text-cyan-400">${c.posizione}</strong>
-                                <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">${c.stato}</span>
+                                <strong class="text-cyan-400">${safeText(c.posizione)}</strong>
+                                <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">${safeText(c.stato)}</span>
                             </div>
-                            <p class="text-white font-bold">${c.nome} ${c.cognome} (CF: ${c.cf})</p>
-                            <p class="text-slate-400 text-[11px]">${c.email} | Tel: ${c.telefono}</p>
-                            <div class="p-2 bg-slate-900 rounded-xl text-slate-300 text-[11px] max-h-20 overflow-y-auto">${c.note}</div>
+                            <p class="text-white font-bold">${safeText(c.nome)} ${safeText(c.cognome)} (CF: ${safeText(c.cf)})</p>
+                            <p class="text-slate-400 text-[11px]">${safeText(c.email)} | Tel: ${safeText(c.telefono)}</p>
+                            <div class="p-2 bg-slate-900 rounded-xl text-slate-300 text-[11px] max-h-20 overflow-y-auto">${safeText(c.note)}</div>
                             <div class="flex gap-2 pt-1">
                                 <button onclick="aggiornaStatoCandidatura('${key}', 'Colloquio Fissato')" class="bg-blue-600/20 text-blue-400 border border-blue-500/30 px-2 py-1 rounded-lg">Colloquio</button>
                                 <button onclick="aggiornaStatoCandidatura('${key}', 'Assunto')" class="bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 px-2 py-1 rounded-lg">Assunto</button>
@@ -2087,6 +2081,7 @@
                 if (snap.exists()) {
                     snap.forEach(userSnap => {
                         const uid = userSnap.key;
+                        if (!/^[a-zA-Z0-9_-]+$/.test(uid)) return;
                         let chatHTML = `<div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
                             <h4 class="text-cyan-400 font-bold text-xs">Chat Utente ID: ${uid.substring(0,8)}...</h4>
                             <div class="space-y-1 max-h-32 overflow-y-auto p-2 bg-slate-900 rounded-xl">`;
@@ -2095,7 +2090,7 @@
                             const m = msgSnap.val();
                             const isStaff = m.sender === 'staff';
                             chatHTML += `<div class="text-[11px] ${isStaff ? 'text-cyan-300 text-left' : 'text-blue-400 text-right'}">
-                                <strong>${isStaff ? 'Staff' : 'Utente'}:</strong> ${m.testo}
+                                <strong>${isStaff ? 'Staff' : 'Utente'}:</strong> ${safeText(m.testo)}
                             </div>`;
                         });
 
@@ -2147,7 +2142,7 @@
                 $$('.hz-page').forEach(e => e.classList.remove('on'));
                 $('#page-' + p).classList.add('on'); cur = p; scrollTo(0, 0);
                 history.replaceState(null, '', '#' + p);
-                lucide.createIcons(); reveal();
+                window.lucide?.createIcons(); reveal();
                 if (to) setTimeout(() => { const t = document.getElementById(to); if (t) t.scrollIntoView({ behavior: 'smooth' }); }, 120);
             }
             window.goPage = function (p, to) {
@@ -2215,9 +2210,9 @@
             }, reduce ? 40 : 110);
             function start() {
                 const h = location.hash.replace('#', '');
-                if (h === 'shop' || h === 'tech') show(h); else { lucide.createIcons(); reveal(); }
+                if (h === 'shop' || h === 'tech') show(h); else { window.lucide?.createIcons(); reveal(); }
             }
-            lucide.createIcons();
+            window.lucide?.createIcons();
         })();
         // ===== HORIZON: motore, promo, Natale, licenze Aura+ =====
         (function () {
@@ -2364,8 +2359,9 @@
                 } catch (e) { live = false; }
                 fill(); $('#satSel').onchange = (e) => { sel = +e.target.value; draw(); }; start(); }
             let inited = false; new IntersectionObserver((e) => { vis = e[0].isIntersecting; if (vis && !inited) { inited = true; init(); } else if (vis) start(); else { clearInterval(timer); timer = 0; } }, { threshold: .1 }).observe(cv);
-            if (window.lucide) lucide.createIcons();
+            if (window.lucide) window.lucide?.createIcons();
         })();
     </script>
+<script type="module" src="./portal.js"></script>
 </body>
 </html>
