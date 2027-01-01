@@ -1,0 +1,7 @@
+sky #142139 #e3a978 0.02
+camera 4 3 6 0 1 0
+surface rame #ff9155 0.7 0.2 0.1
+mesh Anello knot rame 0 1 0 3 3 3
+drive Anello ry t*0.6
+light Sole sun #fff2d6 3 5 7 4
+light Cielo ambient #d8edff 1 0 4 0

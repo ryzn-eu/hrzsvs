@@ -402,6 +402,23 @@
 .am-links a:first-child:hover{background:#aaffed;color:#061b1c}
 @media(max-width:580px){.am-links{max-width:390px}.am-links a{flex-basis:100%;justify-content:flex-start;padding-inline:22px}}
 </style>
+<style>
+#ryzn-home{padding:clamp(28px,5vw,78px) 5%;background:#060a11;text-align:left}
+#ryzn-home .ry-banner{margin:auto;max-width:1280px;display:grid;grid-template-columns:1fr 1fr;border:1px solid #ffffff20;background:linear-gradient(120deg,#101d28,#0b0f18);border-radius:26px;overflow:hidden}
+#ryzn-home .ry-copy{padding:clamp(26px,4.5vw,66px);align-self:center}
+#ryzn-home .ry-top{display:flex;align-items:center;color:#72f1d8;letter-spacing:.11em;font:600 11px/1.6 monospace;text-transform:uppercase;gap:14px}
+#ryzn-home .ry-top img{height:42px;width:42px}
+#ryzn-home h2{color:#fff;font-weight:750;font-size:clamp(42px,4.9vw,76px);letter-spacing:-.06em;line-height:1.06;margin:23px 0 17px}
+#ryzn-home p{color:#bdc9d9;line-height:1.7;font-size:16px;margin:0}
+#ryzn-home .ry-platforms{color:#97a9bf;font-size:13px;margin:17px 0 0}
+#ryzn-home .ry-links{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:27px}
+#ryzn-home .ry-links a,#engine .ry-link{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:700;color:#77f2db;text-decoration:none}
+#ryzn-home .ry-links a:first-child{padding:14px 21px;border-radius:30px;background:#77f2db;color:#061722}
+#ryzn-home .ry-links a:hover,#engine .ry-link:hover{filter:brightness(1.15);text-decoration:underline}
+#ryzn-home .ry-art{width:100%;height:100%;min-height:360px;object-fit:cover;display:block;mask-image:linear-gradient(90deg,transparent 0%,black 22%)}
+@media(max-width:850px){#ryzn-home .ry-banner{grid-template-columns:1fr}#ryzn-home .ry-art{min-height:0;aspect-ratio:16/9;mask-image:linear-gradient(180deg,transparent,black 16%)}#ryzn-home .ry-links{gap:15px}}
+</style>
+<script defer src="/ryznengine/download.js"></script>
 </head>
 <body class="antialiased text-center">
 
@@ -478,6 +495,13 @@
                     </div>
                 </div>
             </section>
+            <section id="ryzn-home" aria-labelledby="ryzn-title"><div class="ry-banner">
+                <div class="ry-copy"><div class="ry-top"><img src="/ryznengine/assets/mark.svg" alt="" width="42" height="42"><span>Anteprima tecnica · 1.0.0</span></div>
+                <h2 id="ryzn-title" class="hz-h">Ryzn Engine</h2>
+                <p>Un editor 3D con materiali fisici, animazioni in RyznScrypt e un player nativo. Esporta la geometria in GLB e cattura immagini fino a 8K UHD.</p>
+                <p class="ry-platforms">Windows · Debian · Linux · OrionOS</p>
+                <div class="ry-links"><a href="/ryznengine/"><span>Scopri Ryzn Engine</span> <span aria-hidden="true">↗</span></a><a data-ryzn-download href="/ryznengine/#download"><span>Scarica il motore</span> <span aria-hidden="true">↓</span></a></div></div>
+                <img class="ry-art" width="1050" height="591" loading="lazy" src="/ryznengine/assets/meridiano-sm.webp" alt="Ryzn Engine · Meridiano"></div></section>
             <section id="orionos22" class="hz-sec border-y border-white/10" style="background:radial-gradient(ellipse at 75% 15%,#18234e 0%,transparent 55%),#080b18;text-align:start"><div class="hz-wrap">
 <div class="grid lg:grid-cols-2 gap-10 items-center"><div><img src="https://orionos.it/assets/orion-logo.png" alt="OrionOS" class="w-24 h-24 object-contain mb-4"><span class="hz-eyebrow">Prima edizione pubblica</span><h2 class="hz-h text-5xl sm:text-7xl font-bold text-white">OrionOS <span class="hz-grad">22</span></h2><h3 class="hz-h text-2xl sm:text-3xl text-white mt-4">Un desktop fuori dagli schemi.</h3><p class="text-slate-300 text-lg mt-5 leading-relaxed">Dopo 21 versioni destinate alle workstation aziendali, OrionOS 22 apre al pubblico. Basato su Debian 13, integra Orion Desktop, il launcher radiale Bloom e gli strumenti Horizon.</p><p class="hz-mono text-xs text-slate-400 mt-4">15 dicembre 2026 · 18:00 UTC</p><div class="flex flex-wrap gap-3 mt-7"><a href="https://www.swisstransfer.com/dlt/01a27b00-6890-7e18-90b8-a992bad3e870" target="_blank" rel="noopener noreferrer" class="px-7 py-4 rounded-full font-bold text-sm text-[#05070d] bg-gradient-to-r from-[#8ab4ff] to-[#5eead4]">Scarica ISO Installer</a><a href="https://orionos.it/" target="_blank" rel="noopener noreferrer" class="px-7 py-4 rounded-full font-bold text-sm text-white border border-white/20">Scopri OrionOS</a></div><p class="text-xs text-slate-400 mt-4">Hosting europeo in Svizzera tramite Infomaniak SwissTransfer.</p></div><div><figure class="min-w-0"><a href="https://orionos.it/assets/fiore.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="https://orionos.it/assets/fiore.png" alt="Bloom: applicazioni al centro" class="w-full rounded-2xl border border-white/10" style="aspect-ratio:16/9;object-fit:contain;background:#080b1b"></a><figcaption class="text-sm text-slate-400 mt-2">Bloom: applicazioni al centro</figcaption></figure></div></div><div class="grid sm:grid-cols-3 gap-4 mt-8"><figure class="min-w-0"><a href="https://orionos.it/assets/desktop.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="https://orionos.it/assets/desktop.png" alt="Desktop e pannelli flottanti" class="w-full rounded-2xl border border-white/10" style="aspect-ratio:16/9;object-fit:contain;background:#080b1b"></a><figcaption class="text-sm text-slate-400 mt-2">Desktop e pannelli flottanti</figcaption></figure><figure class="min-w-0"><a href="https://orionos.it/assets/fiore-2.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="https://orionos.it/assets/fiore-2.png" alt="Bloom: seconda pagina" class="w-full rounded-2xl border border-white/10" style="aspect-ratio:16/9;object-fit:contain;background:#080b1b"></a><figcaption class="text-sm text-slate-400 mt-2">Bloom: seconda pagina</figcaption></figure><figure class="min-w-0"><a href="https://orionos.it/assets/OrionControlCenter.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="https://orionos.it/assets/OrionControlCenter.png" alt="Pannello di controllo Orion" class="w-full rounded-2xl border border-white/10" style="aspect-ratio:16/9;object-fit:contain;background:#080b1b"></a><figcaption class="text-sm text-slate-400 mt-2">Pannello di controllo Orion</figcaption></figure></div><p class="text-xs text-slate-500 mt-4">Anteprime originali del sistema; la verifica della ISO finale resta distinta.</p><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10"><div class="hz-card" style="text-align:start"><h3 class="hz-h text-xl font-bold text-white">Compatibilità integrata</h3><p class="text-sm text-slate-400 mt-3">Pacchetti DEB e OEX; EXE e MSI tramite runtime Windows dedicato. La compatibilità dipende dal programma.</p></div><div class="hz-card" style="text-align:start"><h3 class="hz-h text-xl font-bold text-white">Kernel e sicurezza</h3><p class="text-sm text-slate-400 mt-3">Core e kernel rinnovati, cifratura automatica del disco annunciata per la release 22.</p></div><div class="hz-card" style="text-align:start"><h3 class="hz-h text-xl font-bold text-white">Ecosistema Orion</h3><p class="text-sm text-slate-400 mt-3">DocSuite, FileHub Pro, OrionWeb, Horizon Store, Orion Shield, Orion Shell, Aura Music e Orion VM.</p></div><div class="hz-card" style="text-align:start"><h3 class="hz-h text-xl font-bold text-white">Prossimi aggiornamenti</h3><p class="text-sm text-slate-400 mt-3">Runtime Android previsto tramite aggiornamento; migrazione delle versioni enterprise 20 e 21 alla 22 annunciata.</p></div></div></div></section>
 
@@ -596,8 +620,10 @@
 
             <section id="engine" class="hz-sec"><div class="hz-wrap grid lg:grid-cols-2 gap-10 items-center">
                 <div class="text-left"><span class="hz-eyebrow">// Ryzn Engine</span>
-                    <h2 class="hz-h text-4xl sm:text-5xl font-bold text-white">Overlay Rendering: <span class="hz-grad">8K percepito.</span></h2>
-                    <p class="mt-5 text-slate-400 leading-relaxed">Il motore grafico Ryzn Engine non calcola ogni pixel in alta risoluzione. Sovrappone molti fotogrammi a bassa risoluzione, ciascuno con un micro-spostamento diverso: l'occhio li integra nel tempo e il cervello ricostruisce i dettagli mancanti. La nitidezza è applicata dalla percezione, non pixel per pixel, con un costo di calcolo molto inferiore.</p>
+                    <h2 class="hz-h text-4xl sm:text-5xl font-bold text-white">Scene 3D fino a <span class="hz-grad">8K UHD.</span></h2>
+                    <p class="mt-5 text-slate-400 leading-relaxed">La versione 1.0.0 include un editor 3D, un player nativo e RyznScrypt. La cattura 8K produce un PNG di 7680 × 4320 pixel.</p>
+                    <a class="ry-link mt-5" href="/ryznengine/"><span>Documentazione e download</span> <span aria-hidden="true">↗</span></a>
+                    <p class="mt-6 text-slate-400 text-sm">Demo sperimentale di sovrapposizione dei fotogrammi</p>
                     <div class="mt-6 flex flex-wrap gap-2"><button id="engA" class="hz-btn">Frame singolo SD</button><button id="engB" class="hz-btn on">Overlay Ryzn</button><button id="engR" class="hz-btn">Rigenera</button></div>
                     <p class="hz-mono text-[11px] text-slate-500 mt-3" id="engInfo">frame sovrapposti: 0 / 16</p></div>
                 <div class="hz-eng"><canvas id="engCv" width="960" height="540"></canvas></div></div></section>

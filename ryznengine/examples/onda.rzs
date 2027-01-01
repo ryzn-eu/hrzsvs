@@ -1,0 +1,9 @@
+sky #0c1935 #407799 0.025
+camera 2 4 9 0 1 0
+surface blu #39d6ed 0.6 0.22 0
+repeat i 9
+ mesh A$i box blu i-4 0 0 0.8 1 1
+ drive A$i sy 2+sin(t*2+i)
+ drive A$i y 1+0.5*sin(t*2+i)
+end
+light Sole sun #ffedc9 4 4 9 4
